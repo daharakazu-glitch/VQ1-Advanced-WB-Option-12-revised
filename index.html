@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interrogatives Master - Option 12</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Noto+Serif:wght@700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; }
+        .font-dancing { font-family: 'Dancing Script', cursive; }
+        .font-serif-custom { font-family: 'Noto Serif', serif; }
+        .font-times { font-family: 'Times New Roman', Times, serif; }
+
+        .animate-in { animation: fadeIn 0.4s ease-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hidden-tab { display: none !important; }
+        .active-tab { display: block !important; }
+        .hidden-content { display: none; }
+    </style>
+</head>
+<body class="bg-gray-100 selection:bg-blue-200 text-gray-900 min-h-screen">
+    
+    <div class="p-4 md:p-8 max-w-3xl mx-auto">
+        <!-- Header -->
+        <header class="mb-10 p-6 md:p-8 rounded-2xl shadow-lg relative overflow-hidden" style="background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);">
+            <div class="absolute bottom-0 left-0 w-full h-1/2 opacity-20 pointer-events-none" style="background: radial-gradient(ellipse at center bottom, rgba(255,255,255,0.8) 0%, transparent 70%);"></div>
+            <div class="absolute -bottom-10 -right-10 w-64 h-64 border-[40px] border-blue-400 rounded-full opacity-10 pointer-events-none"></div>
+
+            <div class="flex flex-col md:flex-row items-center justify-center md:justify-between relative z-10">
+                <div class="text-center md:text-left mb-6 md:mb-0">
+                    <h1 class="text-6xl md:text-[5rem] font-bold text-white leading-none drop-shadow-md font-dancing" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">
+                        <span class="block mb-[-0.2em] relative left-[-10px]">Vision</span>
+                        <span class="block ml-6 md:ml-12">Quest</span>
+                    </h1>
+                </div>
+
+                <div class="flex flex-col items-center md:items-start text-white">
+                    <div class="text-sm md:text-base font-sans font-bold tracking-[0.2em] opacity-90 mb-1 drop-shadow-sm">
+                        論理・表現 Ⅰ
+                    </div>
+                    <div class="text-xl md:text-2xl font-sans font-medium tracking-widest opacity-90 drop-shadow-sm">
+                        Advanced
+                    </div>
+                    <div class="text-[2rem] md:text-[2.5rem] mt-3 tracking-[0.1em] font-serif-custom uppercase drop-shadow-md"
+                         style="color: transparent; -webkit-text-stroke: 1px white; text-shadow: 0px 0px 8px rgba(255,255,255,0.4);">
+                        Workbook
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center relative z-10 mt-6 md:mt-2">
+                <span class="inline-block bg-white text-[#1e3a8a] px-5 py-2 rounded-full font-black text-sm tracking-widest shadow-md border border-blue-100">
+                    Option 12 名詞・冠詞
+                </span>
+            </div>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <div class="flex flex-col md:flex-row justify-center gap-2 mb-8 bg-white p-1.5 rounded-xl shadow-sm border border-gray-200 w-full md:w-fit mx-auto relative z-20">
+            <button id="tab-btn-examples" onclick="switchTab('examples')" class="flex items-center justify-center px-6 py-3 rounded-lg font-bold text-sm transition-all bg-[#1e3a8a] text-white shadow-md">
+                <i class="ph ph-book-open text-lg mr-2"></i> 例文・表現を学ぶ
+            </button>
+            <button id="tab-btn-exercises" onclick="switchTab('exercises')" class="flex items-center justify-center px-6 py-3 rounded-lg font-bold text-sm transition-all text-gray-500 hover:text-[#1e3a8a] hover:bg-[#f0f4f9]">
+                <i class="ph ph-pen-nib text-lg mr-2"></i> Exercises
+            </button>
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            
+            <!-- Examples View -->
+            <div id="view-examples" class="active-tab animate-in">
+                <div class="bg-[#eef2f7] border-l-4 border-[#1e3a8a] p-4 rounded-r-lg shadow-sm mb-6">
+                    <p class="text-[#1e3a8a] text-base font-bold tracking-wide">
+                        Option 12 の重要例文です。スピーカーでお手本を聞き、マイクで発音練習をしましょう。
+                    </p>
+                </div>
+                <div id="examples-container"></div>
+            </div>
+
+            <!-- Exercises View -->
+            <div id="view-exercises" class="hidden-tab animate-in">
+                <div class="bg-[#fff4eb] border-l-4 border-[#d97706] p-4 rounded-r-lg mb-6 shadow-sm">
+                    <p class="text-[#b45309] text-base font-bold tracking-wide">
+                        解答を入力し「答え合わせ」を押してください。各問題の最後に発音練習ができます。
+                    </p>
+                </div>
+                <div id="exercises-container"></div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center text-sm text-gray-400 pb-8 font-medium">
+            <p>※音声認識はChrome推奨。マイク許可が必要です。</p>
+        </footer>
+    </div>
+
+    <script>
+        // ==========================================
+        // Data Configuration (Option 12)
+        // ==========================================
+        const examplesData = [
+            // A 数えられる名詞・数えられない名詞
+            { id: 1, verb: "cat, phone, school...", meaning: "箱の中に猫が5匹いた。", example: "There were five cats in the box.", highlight: "cats", category: "A 数えられる名詞・数えられない名詞", explanation: "【普通名詞 (数えられる)】<br>同種類のものに共通する名前。cat, phone (電話)、schoolなど。" },
+            { id: 2, verb: "audience, class, family...", meaning: "多くの家族が週末に動物園を訪れる。", example: "A lot of families visit the zoo on weekends.", highlight: "families", category: "A 数えられる名詞・数えられない名詞", explanation: "【数えられる集合名詞】<br>集合体を表す名前。audience(聴衆)、class (クラス)、familyなど。" },
+            { id: 3, verb: "baggage, furniture, police...", meaning: "警察はその男を捜している。", example: "The police are looking for the man.", highlight: "police", category: "A 数えられる名詞・数えられない名詞", explanation: "【数えられない集合名詞】<br>baggage [luggage](荷物)、furniture(家具)、police(警察)など。ひとまとめにして扱うため数えられません。" },
+            { id: 4, verb: "meat, money, paper...", meaning: "この肉はとても柔らかい。", example: "This meat is very tender.", highlight: "meat", category: "A 数えられる名詞・数えられない名詞", explanation: "【物質名詞 (数えられない)】<br>一定の形のない物質を表す名前。meat, money(お金), paperなど。" },
+            { id: 5, verb: "honesty, damage, advice...", meaning: "正直は最善の策。(ことわざ)", example: "Honesty is the best policy.", highlight: "Honesty", category: "A 数えられる名詞・数えられない名詞", explanation: "【抽象名詞 (数えられない)】<br>性質・状態・思考・感情など抽象的な概念を表す名前。honesty, damage (損害)など。" },
+            { id: 6, verb: "a piece of advice", meaning: "彼は私に助言を1つしてくれた。", example: "He gave me a piece of advice.", highlight: "a piece of advice", category: "A 数えられる名詞・数えられない名詞", explanation: "【抽象名詞の数え方】<br>advice, homework, information (情報)など、数えるときは「a piece of ～」などを付けます。" },
+            
+            // B 不定冠詞(a/an) と 定冠詞(the)
+            { id: 7, verb: "a / an の用法（初出）", meaning: "今日は新しい腕時計を買った。", example: "I bought a new watch today.", highlight: "a new watch", category: "B 不定冠詞(a/an) と 定冠詞(the)", explanation: "【初めて出てくる名詞に付く a/an】<br>話の中で初めて出てくる名詞に付けます。" },
+            { id: 8, verb: "a / an の用法（１つの）", meaning: "私は北海道に1週間、滞在した。", example: "I stayed in Hokkaido for a week.", highlight: "a week", category: "B 不定冠詞(a/an) と 定冠詞(the)", explanation: "【「1つの~」を表す a/an】<br>one (1つの~) と同じ意味で使われます。" },
+            { id: 9, verb: "a / an の用法（～につき）", meaning: "彼女は週に3日、1時間走っている。", example: "She runs for an hour three days a week.", highlight: "an hour / a week", category: "B 不定冠詞(a/an) と 定冠詞(the)", explanation: "【「~につき」を表す a/an】<br>「(1つの)単位ごと」の意味で、per (~につき) よりもよく使います。" },
+            { id: 10, verb: "the の用法（すでに出た名詞）", meaning: "犬を優しくなでれば、その犬はあなたを気に入るでしょう。", example: "If you pet a dog, the dog will like you.", highlight: "a dog / the dog", category: "B 不定冠詞(a/an) と 定冠詞(the)", explanation: "【すでに出てきた名詞に付く the】<br>「(共通認識のある)その~」話し手・聞き手の中で1つに決まるものに付けます。" },
+            { id: 11, verb: "the の用法（状況から特定）", meaning: "「ドアを開けてください。」「いいですよ。」", example: "“Open the door, please.” “OK.”", highlight: "the door", category: "B 不定冠詞(a/an) と 定冠詞(the)", explanation: "【状況から特定されるものに付く the】<br>状況から名詞が指すものは1つの特定のものに決まる場合に用います。" },
+            { id: 12, verb: "the の用法（1つしか存在しない）", meaning: "今日は日差しが強い。", example: "The sun is strong today.", highlight: "The sun", category: "B 不定冠詞(a/an) と 定冠詞(the)", explanation: "【1つしか存在しないものに付く the】<br>the sun(太陽), the moon(月), the earth (地球)など。" },
+
+            // C 無冠詞になる場合
+            { id: 13, verb: "数えられない名詞の場合", meaning: "コーヒーは好きですか。", example: "Do you like coffee?", highlight: "coffee", category: "C 無冠詞になる場合", explanation: "【数えられない名詞の場合】<br>数えられない名詞には a/an は付きません。" },
+            { id: 14, verb: "機能に焦点を当てる場合", meaning: "明日、学校へ行かなければなりません。", example: "I have to go to school tomorrow.", highlight: "to school", category: "C 無冠詞になる場合", explanation: "【「機能」に焦点を当てる場合】<br>具体的な物ではなく機能（学校なら「授業を受けること」）を表す場合、冠詞は付きません。" },
+            { id: 15, verb: "交通手段に焦点を当てる場合", meaning: "私たちはそこへ車で行きました。", example: "We went there by car.", highlight: "by car", category: "C 無冠詞になる場合", explanation: "【「交通手段」に焦点を当てる場合】<br>具体的な物ではなく手段を表す場合、冠詞は付きません。" }
+        ];
+
+        const exercisesData = [
+            // Exercise 1
+            { id: 101, sectionInstruction: "1. 日本語に合うように、(　)に適切な語を入れなさい。A", type: "穴埋め", hint: "魚を10匹釣って、水槽の中に入れた。", exercise: "I caught ten (     ) and put them into the (     ) tank.", answer: "fish / fish", fullExercise: "I caught ten fish and put them into the fish tank.", explanation: "fish「魚」は数えられる名詞ですが単数形・複数形ともにfishです。「水槽」は「(魚を入れる)水槽」なのでfish tankとします。名詞のfishが形容詞的にtankを修飾します。" },
+            { id: 102, type: "穴埋め", hint: "劇場にはたくさんの聴衆がいた。", exercise: "There was a large (     ) in the theater.", answer: "audience", fullExercise: "There was a large audience in the theater.", explanation: "audience「聴衆」は単数形にも複数形にもなる集合名詞。ここでは集合を1つのまとまったものととらえ単数形を使います。audienceの多い少ないはmany, fewではなく large, small で表すことに注意しましょう。" },
+            { id: 103, type: "穴埋め", hint: "家具がほとんどなかったので、昨日、食器棚を買った。", exercise: "My room had (     ) (     ), so I bought a cupboard yesterday.", answer: "little / furniture", fullExercise: "My room had little furniture, so I bought a cupboard yesterday.", explanation: "furniture「家具」は、常に単数形で単数扱いする集合名詞。数えられない名詞と同じく、多い少ないを表すには much [a lot of], littleを使います。" },
+            { id: 104, type: "穴埋め", hint: "その時お金の持ち合わせがなかったので、牛乳を買えなかった。", exercise: "I had (     ) (     ) then, so I couldn't buy (     ).", answer: "no / money / milk", fullExercise: "I had no money then, so I couldn't buy milk.", explanation: "money 「お金」とmilk 「牛乳」は物質名詞で数えられず、常に単数扱いになります。" },
+            { id: 105, type: "穴埋め", hint: "その行方不明の子についていくつか情報が警察に寄せられた。", exercise: "Some (     ) about the missing child was sent to the police.", answer: "information", fullExercise: "Some information about the missing child was sent to the police.", explanation: "information 「情報」は抽象名詞で数えられず、常に単数扱いです。" },
+            { id: 106, type: "穴埋め", hint: "その台風は多くの損害をもたらした。", exercise: "The typhoon caused a (     ) of (     ).", answer: "lot / damage", fullExercise: "The typhoon caused a lot of damage.", explanation: "damage「損害」は抽象名詞で、常に単数扱いです。" },
+
+            // Exercise 2
+            { id: 201, sectionInstruction: "2. ( )に適切な冠詞を入れなさい。無冠詞の場合は「x」を入れなさい。B,C", type: "穴埋め", hint: "朝食にベーコン2切れとゆで卵を1つ食べた。", exercise: "I had two slices of bacon and (     ) boiled egg for (     ) breakfast.", answer: "a / x", fullExercise: "I had two slices of bacon and a boiled egg for breakfast.", explanation: "bacon「ベーコン」は数えられない名詞なので a slice of を付けます。boiled egg は数えられるので a。breakfast は具体的な物ではなく行為を表すため冠詞は付きません。" },
+            { id: 202, type: "穴埋め", hint: "彼は魚より鶏肉が好きだ。", exercise: "He prefers (     ) chicken to (     ) fish.", answer: "x / x", fullExercise: "He prefers chicken to fish.", explanation: "chicken「鶏肉」もfish「魚肉」もここでは数えられない物質名詞として扱われているため、冠詞を付けません。" },
+            { id: 203, type: "穴埋め", hint: "彼女は自分のためにナイフとフォークを用意した。", exercise: "She prepared (     ) knife and (     ) fork for herself.", answer: "a / x", fullExercise: "She prepared a knife and fork for herself.", explanation: "knife and fork 「ナイフとフォーク」は2つで1つのセットと認識されるので、冠詞は最初の1つだけになります。" },
+            { id: 204, type: "穴埋め", hint: "私は1人の女の子が泣いているのを見た。後で、その女の子は私の近所の子だとわかった。", exercise: "I saw (     ) girl crying. Later, (     ) girl proved to be my neighbor.", answer: "a / the", fullExercise: "I saw a girl crying. Later, the girl proved to be my neighbor.", explanation: "話の中で初めて出てくる名詞には a を、すでに出てきた名詞には the を付けます。" },
+            { id: 205, type: "穴埋め", hint: "月は地球の周りを回る。", exercise: "(     ) moon goes around (     ) earth.", answer: "The / the", fullExercise: "The moon goes around the earth.", explanation: "moon「月」やearth「地球」など1つしか存在しない物を指す名詞には the を付けます。" },
+            { id: 206, type: "穴埋め", hint: "駅はどこにありますか。そこまでの道を教えてくれませんか。", exercise: "Where is (     ) station? Could you tell me (     ) way there?", answer: "the / the", fullExercise: "Where is the station? Could you tell me the way there?", explanation: "状況から特定される名詞や、語句で限定された名詞には the を付けます。" },
+            { id: 207, type: "穴埋め", hint: "高速道路では時速80kmで運転できる。", exercise: "We can drive at 80 kilometers (     ) hour on the expressway.", answer: "an", fullExercise: "We can drive at 80 kilometers an hour on the expressway.", explanation: "an hour「1時間につき」のように、(1つの)単位ごとを表す場合, a [an]を使います。hour は発音が母音で始まるので an が付きます。" },
+            { id: 208, type: "穴埋め", hint: "徒歩よりむしろ自転車で行きたい。", exercise: "I would rather go by (     ) bike than on (     ) foot.", answer: "x / x", fullExercise: "I would rather go by bike than on foot.", explanation: "bike「自転車」や foot「足」は普通名詞ですが、by bike や on foot など「交通手段」を表す場合、冠詞は付きません。" },
+
+            // Exercise 3
+            { id: 301, sectionInstruction: "3. 次の日本語を英語に直しなさい。総合", type: "英作文", hint: "その日は宿題がたくさんあった。", exercise: "", answer: "I had a lot of homework on that day.", fullExercise: "I had a lot of homework on that day.", explanation: "homework 「宿題」は抽象名詞で、常に単数扱い。多少は a lot of [much], little で表します。" },
+            { id: 302, type: "英作文", hint: "私は月に1回、歯医者に行きます。", exercise: "", answer: "I go to the dentist once a month.", fullExercise: "I go to the dentist once a month.", explanation: "(1つの)単位ごとを表す場合、a [an] を使います。once a month 「1か月に1回」。行きつけの歯医者だと思われるので、dentist に付く冠詞は the となります。" },
+            { id: 303, type: "英作文", hint: "彼は1週間入院しているが、明日退院する。", exercise: "", answer: "He has been in hospital for a week, and he will leave hospital tomorrow.", fullExercise: "He has been in hospital for a week, and he will leave hospital tomorrow.", explanation: "be in hospital「入院している」や leave hospital「退院する」のように、具体的な建物ではなく「機能」に焦点を当てる場合は無冠詞になります。" }
+        ];
+
+        // ==========================================
+        // Speech & Audio Utilities
+        // ==========================================
+        let availableVoices = [];
+        window.speechSynthesis.onvoiceschanged = () => {
+            availableVoices = window.speechSynthesis.getVoices();
+        };
+
+        function getEnglishVoice() {
+            if (availableVoices.length === 0) availableVoices = window.speechSynthesis.getVoices();
+            const preferred = ['Google US English', 'Google UK English Female', 'Samantha', 'Alex'];
+            for (const name of preferred) {
+                const voice = availableVoices.find(v => v.name === name);
+                if (voice) return voice;
+            }
+            return availableVoices.find(v => v.lang.startsWith('en-'));
+        }
+
+        window.playAudio = function(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.85;
+                const voice = getEnglishVoice();
+                if (voice) utterance.voice = voice;
+                window.speechSynthesis.speak(utterance);
+            }
+        };
+
+        function calculatePronunciationScore(recognized, target) {
+            const normRec = recognized.toLowerCase().replace(/[^a-z0-9\s']/g, '').trim();
+            const normTgt = target.toLowerCase().replace(/[^a-z0-9\s']/g, '').trim();
+            if (normRec === normTgt) return 100;
+            const recWords = normRec.split(/\s+/).filter(w => w);
+            const tgtWords = normTgt.split(/\s+/).filter(w => w);
+            let matchCount = 0;
+            tgtWords.forEach(word => { if (recWords.includes(word)) matchCount++; });
+            const matchRatio = matchCount / tgtWords.length;
+            let score = 0;
+            if (matchRatio === 1) score = 95;
+            else if (matchRatio >= 0.8) score = 85;
+            else if (matchRatio >= 0.5) score = 70;
+            else if (matchRatio > 0) score = 50;
+            else score = 20;
+            return Math.min(score + (Math.floor(Math.random() * 5)), 100);
+        }
+
+        const recognitions = {};
+        window.startRecording = function(id, text, resultContainerId) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) return;
+            const btnText = document.getElementById(`mic-text-${id}`);
+            const btn = document.getElementById(`mic-btn-${id}`);
+            const resultDiv = document.getElementById(resultContainerId);
+            if(recognitions[id]) try { recognitions[id].stop(); } catch(e){}
+            const recognition = new SpeechRecognition();
+            recognitions[id] = recognition;
+            recognition.lang = 'en-US';
+            recognition.onstart = () => {
+                btnText.innerText = "録音中...";
+                btn.classList.replace('bg-emerald-500', 'bg-red-500');
+                btn.classList.add('animate-pulse');
+                resultDiv.innerHTML = '';
+            };
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                const score = calculatePronunciationScore(transcript, text);
+                resultDiv.innerHTML = `
+                    <div class="mt-2 border-t border-gray-200 pt-3 animate-in">
+                        <p class="text-base text-gray-600">あなたの発音: <span class="font-bold font-times text-lg">"${transcript}"</span></p>
+                        <div class="flex items-center mt-1">
+                            <span class="font-black text-2xl ${score >= 80 ? 'text-emerald-600' : 'text-orange-500'}">${score}点</span>
+                            <span class="ml-2 text-sm font-bold text-gray-400">/ 100</span>
+                        </div>
+                    </div>`;
+            };
+            recognition.onend = () => {
+                btnText.innerText = "発音する";
+                btn.classList.replace('bg-red-500', 'bg-emerald-500');
+                btn.classList.remove('animate-pulse');
+            };
+            recognition.start();
+        };
+
+        // ==========================================
+        // UI Rendering Logic
+        // ==========================================
+        function createPronunciationUI(id, textToRead) {
+            const escapedText = textToRead.replace(/'/g, "\\'");
+            return `
+                <div class="flex flex-col space-y-3 mt-4 bg-gray-50 p-4 rounded-lg">
+                    <div class="flex items-center space-x-3">
+                        <button onclick="playAudio('${escapedText}')" class="flex items-center space-x-1 px-4 py-2 bg-blue-100 text-blue-700 rounded-full hover:bg-blue-200 transition text-sm font-bold shadow-sm">
+                            <i class="ph ph-speaker-high text-lg"></i> <span>お手本</span>
+                        </button>
+                        <button id="mic-btn-${id}" onclick="startRecording('${id}', '${escapedText}', 'result-${id}')" class="flex items-center space-x-1 px-4 py-2 bg-emerald-500 text-white rounded-full hover:bg-emerald-600 transition text-sm font-bold shadow-sm">
+                            <i class="ph ph-microphone text-lg"></i> <span id="mic-text-${id}">発音する</span>
+                        </button>
+                    </div>
+                    <div id="result-${id}"></div>
+                </div>`;
+        }
+
+        function renderExamples() {
+            const container = document.getElementById('examples-container');
+            const grouped = {};
+            examplesData.forEach(item => {
+                if (!grouped[item.category]) grouped[item.category] = [];
+                grouped[item.category].push(item);
+            });
+            let html = '';
+            for (const [cat, items] of Object.entries(grouped)) {
+                html += `<h2 class="text-xl md:text-2xl font-bold text-[#1e3a8a] border-b-2 border-blue-200 pb-2 mt-10 mb-5">${cat}</h2>`;
+                items.forEach(item => {
+                    html += `
+                        <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-5 hover:shadow-md transition">
+                            <div class="flex items-start justify-between border-b border-gray-50 pb-4 mb-4">
+                                <div>
+                                    <h3 class="text-2xl md:text-3xl font-bold text-[#1e3a8a] font-times">${item.verb}</h3>
+                                    <p class="text-gray-700 font-medium text-lg mt-1">${item.meaning}</p>
+                                </div>
+                            </div>
+                            <p class="text-2xl md:text-3xl font-medium text-gray-800 font-times leading-relaxed">${item.example}</p>
+                            
+                            ${item.explanation ? `
+                            <div class="mt-5 bg-blue-50/50 p-4 md:p-5 rounded-lg border border-blue-100 text-base md:text-lg text-gray-800 leading-relaxed font-medium">
+                                <div class="flex items-start">
+                                    <i class="ph-fill ph-lightbulb text-blue-400 mr-2 mt-1 text-xl"></i> 
+                                    <div>${item.explanation}</div>
+                                </div>
+                            </div>
+                            ` : ''}
+
+                            ${createPronunciationUI(`ex-${item.id}`, item.example)}
+                        </div>`;
+                });
+            }
+            container.innerHTML = html;
+        }
+
+        function renderExercises() {
+            const container = document.getElementById('exercises-container');
+            let html = '';
+            
+            exercisesData.forEach((item, idx) => {
+                // Section Instruction
+                if (item.sectionInstruction) {
+                    html += `
+                        <div class="mt-10 mb-5">
+                            <h3 class="text-xl md:text-2xl font-bold text-[#1e3a8a] border-b-2 border-blue-200 pb-2">${item.sectionInstruction}</h3>
+                        </div>
+                    `;
+                }
+
+                let questionHtml = '';
+                if (item.type === "穴埋め") {
+                    const placeholders = item.answer.split(' / ');
+                    let tempExercise = item.exercise;
+                    placeholders.forEach((_, pIdx) => {
+                        tempExercise = tempExercise.replace("(     )", `<input type="text" id="input-${item.id}-${pIdx}" class="mx-1 border-b-2 border-blue-600 bg-blue-50/50 text-center font-bold text-blue-800 text-xl outline-none w-28 md:w-32 font-times" autocomplete="off">`);
+                    });
+                    questionHtml = `<div class="text-xl md:text-2xl font-times font-medium text-gray-700 mb-6 leading-relaxed">${tempExercise}</div>`;
+                } else {
+                    let exerciseTextHtml = item.exercise ? `<div class="mb-4 text-gray-700 text-xl md:text-2xl font-medium font-times leading-relaxed">${item.exercise}</div>` : '';
+                    questionHtml = `
+                        ${exerciseTextHtml}
+                        <input type="text" id="input-${item.id}" class="w-full border-b-2 border-blue-600 bg-blue-50/50 p-3 font-bold text-blue-800 font-times text-xl outline-none" placeholder="解答を入力" autocomplete="off">
+                    `;
+                }
+
+                // Hint (日本語訳など)
+                let hintHtml = item.hint ? `<p class="text-base md:text-lg font-bold text-gray-600 mb-5 flex items-start"><i class="ph ph-translate-text mr-2 mt-1 text-blue-500 text-xl"></i> ${item.hint}</p>` : '';
+
+                html += `
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 md:p-8 mb-6">
+                        <div class="flex items-center mb-4">
+                            <span class="bg-[#1e3a8a] text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Exercise ${idx + 1}</span>
+                        </div>
+                        
+                        ${hintHtml}
+                        <div id="q-area-${item.id}">${questionHtml}</div>
+                        
+                        <button id="btn-${item.id}" onclick="toggleAnswer(${item.id})" class="mt-6 w-full md:w-auto bg-[#1e3a8a] text-white px-8 py-3 rounded-lg font-bold hover:bg-[#1e40af] transition shadow-md text-base">
+                            答え合わせ / 解答を見る
+                        </button>
+
+                        <div id="ans-panel-${item.id}" class="hidden-content mt-6 bg-blue-50 rounded-xl border border-blue-100 p-6">
+                            <div id="judge-${item.id}" class="text-2xl font-bold font-times mb-5 flex items-center"></div>
+                            <div class="mb-5">
+                                <span class="text-xs font-bold text-blue-500 uppercase tracking-widest block mb-1">Correct Answer</span>
+                                <p class="text-3xl font-bold text-blue-800 font-times">${item.answer}</p>
+                            </div>
+                            <div class="bg-white p-5 rounded-lg border border-blue-100 mb-5 text-base md:text-lg text-gray-800 leading-relaxed font-medium">
+                                <div class="flex items-start">
+                                    <i class="ph-fill ph-lightbulb text-blue-400 mr-2 mt-1 text-xl"></i> 
+                                    <div>${item.explanation}</div>
+                                </div>
+                            </div>
+                            ${createPronunciationUI(`ex-prac-${item.id}`, item.fullExercise)}
+                        </div>
+                    </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        // ==========================================
+        // Interaction Logic
+        // ==========================================
+        window.answerStates = {};
+        window.toggleAnswer = function(id) {
+            const isShowing = window.answerStates[id] || false;
+            const panel = document.getElementById(`ans-panel-${id}`);
+            const btn = document.getElementById(`btn-${id}`);
+            const item = exercisesData.find(ex => ex.id === id);
+            const judge = document.getElementById(`judge-${id}`);
+
+            if (!isShowing) {
+                // Check Answer
+                let userVal = "";
+                if (item.type === "穴埋め") {
+                    const inputs = document.querySelectorAll(`[id^="input-${id}-"]`);
+                    userVal = Array.from(inputs).map(i => i.value.trim()).join(' / ');
+                    // すべての入力欄が空の場合は空文字として扱う
+                    if (userVal.replace(/ \/ /g, '') === "") userVal = "";
+                } else {
+                    userVal = document.getElementById(`input-${id}`).value.trim();
+                }
+
+                // 「×」や「X」を入力しても小文字の「x」として判定できるように正規化処理を少し改良
+                const normalize = s => s.toLowerCase().replace(/[\s\.\,\?\!]/g, '').replace(/×/g, 'x');
+                const isCorrect = normalize(userVal) === normalize(item.answer);
+
+                if (userVal === "") {
+                    judge.innerHTML = "";
+                    judge.classList.remove("mb-5"); // 余白を詰める
+                } else if (isCorrect) {
+                    judge.innerHTML = `<span class="text-emerald-500 flex items-center"><i class="ph-fill ph-check-circle mr-2"></i> Perfect!</span>`;
+                    judge.classList.add("mb-5");
+                } else {
+                    judge.innerHTML = `<div class="flex flex-col"><span class="text-red-500 flex items-center"><i class="ph-fill ph-x-circle mr-2"></i> Not quite...</span> <span class="text-sm text-gray-500 block mt-1 font-sans font-normal">You entered: ${userVal}</span></div>`;
+                    judge.classList.add("mb-5");
+                }
+
+                panel.classList.remove('hidden-content');
+                panel.classList.add('animate-in');
+                btn.innerText = "解答を隠す";
+                btn.classList.replace('bg-[#1e3a8a]', 'bg-gray-400');
+                window.answerStates[id] = true;
+            } else {
+                panel.classList.add('hidden-content');
+                btn.innerText = "答え合わせ / 解答を見る";
+                btn.classList.replace('bg-gray-400', 'bg-[#1e3a8a]');
+                window.answerStates[id] = false;
+            }
+        };
+
+        window.switchTab = function(name) {
+            document.getElementById('view-examples').className = name === 'examples' ? 'active-tab animate-in' : 'hidden-tab';
+            document.getElementById('view-exercises').className = name === 'exercises' ? 'active-tab animate-in' : 'hidden-tab';
+            const eb = document.getElementById('tab-btn-examples'), xb = document.getElementById('tab-btn-exercises');
+            const active = ['bg-[#1e3a8a]', 'text-white', 'shadow-md'], inactive = ['text-gray-500', 'hover:bg-[#f0f4f9]'];
+            if (name === 'examples') { eb.classList.add(...active); eb.classList.remove(...inactive); xb.classList.remove(...active); xb.classList.add(...inactive); }
+            else { xb.classList.add(...active); xb.classList.remove(...inactive); eb.classList.remove(...active); eb.classList.add(...inactive); }
+        };
+
+        window.onload = () => { renderExamples(); renderExercises(); };
+    </script>
+</body>
+</html>
